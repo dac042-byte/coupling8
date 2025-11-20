@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Coupling</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="auth-card signup-card">
+      <div class="logo">
+        <h1>💜 Coupling</h1>
+        <p class="tagline">Join the community of builders</p>
+      </div>
+
+      <form id="signupForm" class="auth-form">
+        <h2>Create Your Account</h2>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required minlength="6">
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" required>
+        </div>
+
+        <div class="form-group">
+          <label for="university">University</label>
+          <input type="text" id="university" name="university" required>
+        </div>
+
+        <div class="form-group">
+          <label for="userType">I am a...</label>
+          <select id="userType" name="userType" required>
+            <option value="">Select your role</option>
+            <option value="technical">Technical Person (Engineer/Developer)</option>
+            <option value="non-technical">Non-Technical Person (Idea Maker/Founder)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bio">About Me</label>
+          <textarea id="bio" name="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <!-- Technical user fields -->
+        <div id="technicalFields" class="conditional-fields" style="display: none;">
+          <div class="form-group">
+            <label for="skills">Skills & Technologies</label>
+            <textarea id="skills" name="skills" rows="3" placeholder="e.g., React, Node.js, Python, Machine Learning..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="previousProjects">Previous Projects</label>
+            <textarea id="previousProjects" name="previousProjects" rows="4" placeholder="Describe your previous projects and what you built..."></textarea>
+          </div>
+        </div>
+
+        <!-- Non-technical user fields -->
+        <div id="nontechnicalFields" class="conditional-fields" style="display: none;">
+          <div class="form-group">
+            <label for="projectIdea">Project Idea</label>
+            <textarea id="projectIdea" name="projectIdea" rows="4" placeholder="Describe your project idea in detail..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="projectTimeline">Project Timeline</label>
+            <textarea id="projectTimeline" name="projectTimeline" rows="3" placeholder="e.g., MVP in 3 months, full launch in 6 months..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="equityOffered">Equity Offered</label>
+            <input type="text" id="equityOffered" name="equityOffered" placeholder="e.g., 10-20% equity">
+          </div>
+
+          <div class="form-group">
+            <label for="paymentOffered">Payment (if any)</label>
+            <input type="text" id="paymentOffered" name="paymentOffered" placeholder="e.g., $500/month, Revenue share, or No payment">
+          </div>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a href="/">Sign In</a></p>
+      </div>
+
+      <div class="theme-toggle">
+        <button id="themeToggle" class="theme-btn">
+          <span class="theme-icon">🌙</span> Switch Theme
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/signup.js"></script>
+  <script src="/js/theme.js"></script>
+</body>
+</html>

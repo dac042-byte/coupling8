@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coupling - Find Your Co-Founder</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-logo">💜 Coupling</h1>
+        <div class="header-actions">
+          <button id="themeToggle" class="icon-btn">
+            <span class="theme-icon">🌙</span>
+          </button>
+          <button id="signoutBtn" class="btn btn-secondary">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="app-nav">
+      <button class="nav-btn active" data-view="discover">
+        <span class="nav-icon">🔍</span>
+        <span>Discover</span>
+      </button>
+      <button class="nav-btn" data-view="matches">
+        <span class="nav-icon">💬</span>
+        <span>Matches</span>
+        <span id="matchCount" class="badge"></span>
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Discover View -->
+      <div id="discoverView" class="view active">
+        <div class="swipe-container">
+          <div id="cardStack" class="card-stack">
+            <div class="loading">Loading profiles...</div>
+          </div>
+
+          <div class="swipe-buttons">
+            <button id="passBtn" class="swipe-btn pass-btn" title="Pass">
+              <span class="swipe-icon">✕</span>
+            </button>
+            <button id="likeBtn" class="swipe-btn like-btn" title="Like">
+              <span class="swipe-icon">♥</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matches View -->
+      <div id="matchesView" class="view">
+        <div class="matches-container">
+          <div class="matches-sidebar">
+            <h2>Your Matches</h2>
+            <div id="matchesList" class="matches-list">
+              <div class="loading">Loading matches...</div>
+            </div>
+          </div>
+
+          <div class="chat-container">
+            <div id="chatPlaceholder" class="chat-placeholder">
+              <div class="placeholder-content">
+                <span class="placeholder-icon">💬</span>
+                <p>Select a match to start chatting</p>
+              </div>
+            </div>
+
+            <div id="chatWindow" class="chat-window" style="display: none;">
+              <div class="chat-header">
+                <div class="chat-user-info">
+                  <h3 id="chatUserName"></h3>
+                  <p id="chatUserType"></p>
+                </div>
+                <button id="closeChatBtn" class="icon-btn">✕</button>
+              </div>
+
+              <div id="messagesList" class="messages-list">
+                <!-- Messages will be loaded here -->
+              </div>
+
+              <div class="message-input-container">
+                <textarea id="messageInput" placeholder="Type a message..." rows="1"></textarea>
+                <button id="sendMessageBtn" class="btn btn-primary">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Match Modal -->
+    <div id="matchModal" class="modal">
+      <div class="modal-content match-modal">
+        <div class="match-celebration">
+          <h2>🎉 It's a Match! 🎉</h2>
+          <p>You and <span id="matchedUserName"></span> liked each other!</p>
+          <button id="closeMatchModal" class="btn btn-primary">Start Chatting</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/theme.js"></script>
+</body>
+</html>
